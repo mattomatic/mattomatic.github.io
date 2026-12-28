@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>mattomatic.io</title>
+  <script>
+    // Forward dashboard bookmarks only. Keep the public root and unrelated paths on this site.
+    const path = location.pathname.replace(/\/$/, '')
+    const route = /^\/(?:overview|reports|projects|next|infrastructure|saved|reports\/(?:saved|\d{4}-\d{2}-\d{2}\/[a-z0-9-]{1,100}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}))$/
+    if (route.test(path)) location.replace('https://home.mattomatic.io' + path)
+  </script>
+  <style>
+    :root { color-scheme: dark light; background: #131413; color: #f1f0e9 }
+    @media (prefers-color-scheme: light) { :root { background: #f9f8f4; color: #1a1b19 } }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; font: 16px/1.5 system-ui }
+    main { margin: 2rem }
+    h1 { font: 400 2.4rem/1.1 Georgia,serif; letter-spacing: -.04em }
+    a { color: inherit; text-decoration-color: #ff1493; text-underline-offset: .3em }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <a href="/">Back to mattomatic.io</a>
+  </main>
+  <script>
+    if (route.test(path)) {
+      document.querySelector('h1').textContent = 'Opening Mattomatic…'
+      const link = document.querySelector('a')
+      link.href = 'https://home.mattomatic.io' + path
+      link.textContent = 'Continue to the dashboard'
+    }
+  </script>
+</body>
+</html>
