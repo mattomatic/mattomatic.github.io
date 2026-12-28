@@ -1,1 +1,172 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>mattomatic.io</title><style>body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#1e1e1e;font-family:Arial,sans-serif}main{display:grid;justify-items:center;padding:24px}img{display:block;width:min(80vw,480px);height:auto}nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px;font-size:12px}nav a{padding:8px 2px;text-decoration:none}nav a:hover{text-decoration:underline}nav a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.work{color:#ff2daa}.about{color:#45efff}.contact{color:#55ff75}.separator{color:#8e9895}body{box-sizing:border-box;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}nav{position:fixed;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom,0px));margin:0;gap:clamp(10px,3vw,28px);font-size:clamp(18px,4vw,26px);z-index:1}.signin{position:absolute;right:calc(clamp(12px,3vw,36px) + env(safe-area-inset-right,0px));top:calc(clamp(12px,3vw,30px) + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;color:#c7cac7;font-size:15px;line-height:1.3;text-decoration:none}.signin:hover,.signin:focus-visible{color:white;text-decoration:underline;text-underline-offset:4px}.signin:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-height:420px){body{padding-top:68px;padding-bottom:80px}nav{bottom:14px}img{width:min(65vw,44vh)}}</style></head><body><a class="signin" href="https://gsvsrscfsg.execute-api.us-east-1.amazonaws.com/" rel="noreferrer" referrerpolicy="no-referrer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>Sign in</a><main><img src="matt-signature.svg" alt="Matt"><nav aria-label="Main navigation"><a class="work" href="https://www.linkedin.com/in/matthew-sanders-67768b10/">work</a><span class="separator" aria-hidden="true">/</span><a class="about" href="about.html">about</a><span class="separator" aria-hidden="true">/</span><a class="contact" href="mailto:mattomatic@gmail.com">contact</a></nav></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>mattomatic.io</title>
+  <style>
+    * { box-sizing:border-box }
+    :root {
+      color-scheme:dark;
+      --bg:#131413; --fg:#f1f0e9; --soft:#c4c4bf; --quiet:#9b9c97;
+      --sun:#ff8859; --orange:#ff6035; --accent:#ff8258; --ink:#a3a49d;
+    }
+    :root[data-theme="light"] {
+      color-scheme:light;
+      --bg:#f9f8f4; --fg:#1a1b19; --soft:#40433d; --quiet:#696c65;
+      --sun:#ff8153; --orange:#fc4921; --accent:#bc401c; --ink:#4c5149;
+    }
+    body {
+      margin:0 auto; width:min(86%,1096px);
+      min-height:100vh; min-height:100svh;
+      background:var(--bg); color:var(--fg);
+      font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      display:flex; flex-direction:column;
+    }
+    a, button {
+      font:inherit; color:var(--quiet); cursor:pointer;
+      display:inline-flex; align-items:center; min-height:44px;
+      background:none; border:0; padding:0; text-decoration:none;
+    }
+    a:hover, button:hover, [aria-current] { color:var(--fg) }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:5px }
+    img, svg { display:block }
+    header, nav, .tools, main, .place { display:flex; align-items:center }
+    header { min-height:104px; gap:clamp(36px,4.6vw,80px) }
+    .brand img { width:104px; height:auto }
+    :root[data-theme="light"] .brand img { filter:invert(1) }
+    nav { gap:clamp(20px,2.5vw,38px) }
+    [aria-current] { position:relative }
+    [aria-current]::before {
+      content:""; position:absolute; left:-12px; top:calc(50% - 2.5px);
+      width:5px; height:5px; border-radius:50%; background:var(--accent)
+    }
+    .tools { margin-left:auto; gap:15px }
+    button { width:44px; justify-content:center; color:var(--soft) }
+    [hidden] { display:none }
+    .signin { gap:8px; color:var(--soft); white-space:nowrap }
+    .signin:hover svg { color:var(--accent) }
+    main { flex:1; justify-content:space-between; padding:44px 0 clamp(90px,17vh,190px) }
+    h1 {
+      margin:0; font:normal min(7.75vw,99px)/1.08 "Times New Roman",Times,serif;
+      letter-spacing:-.055em; white-space:nowrap;
+    }
+    h1 em { font-weight:400; margin-right:.025em }
+    .place { gap:9px; color:var(--quiet); margin:19px 0 0 3px }
+    time { font-variant-numeric:tabular-nums }
+    #horizon { width:49%; margin-right:-2%; color:var(--ink); flex-shrink:0 }
+    .land { width:100%; height:auto }
+    @media(max-width:1000px) {
+      body { width:90% }
+    }
+    @media(max-width:780px) {
+      body { width:89% }
+      header { min-height:84px; gap:32px }
+      .brand img { width:81px }
+      nav { gap:18px; font-size:14px }
+      .tools { gap:5px }
+    }
+    @media(max-width:650px) {
+      header { flex-wrap:wrap; gap:13px; padding-top:max(16px,env(safe-area-inset-top)) }
+      .brand img { width:87px }
+      nav { flex-basis:100%; order:3; justify-content:space-between; font-size:15px; gap:10px }
+      [aria-current]::before { left:calc(50% - 2.5px); top:auto; bottom:0 }
+      main { flex-direction:column; justify-content:center; gap:clamp(28px,7svh,72px); padding:46px 0 12svh }
+      h1 { font-size:14.6vw }
+      .place { font-size:14px; justify-content:center; margin:15px 0 0 }
+      #horizon { width:109%; margin:0 }
+    }
+    @media(max-height:500px) and (min-width:651px) {
+      header { min-height:72px }
+      main { padding:20px 0 54px }
+    }
+  </style>
+  <script>
+    try {
+      if (localStorage.getItem('mattomatic.theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Matt home"><img src="matt-signature.svg" alt="Matt" width="702" height="171"></a>
+    <nav aria-label="Main navigation">
+      <a href="./" aria-current="page">Home</a>
+      <a href="https://www.linkedin.com/in/matthew-sanders-67768b10/">Work</a>
+      <a href="about.html">About</a>
+      <a href="mailto:mattomatic@gmail.com">Contact</a>
+    </nav>
+    <div class="tools">
+      <button hidden type="button" aria-label="Light mode" title="Switch light and dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <a class="signin" href="https://gsvsrscfsg.execute-api.us-east-1.amazonaws.com/" rel="noreferrer" referrerpolicy="no-referrer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>Sign in</a>
+    </div>
+  </header>
+  <main>
+    <div>
+      <h1><em>mattomatic</em>.io</h1>
+      <div class="place" hidden>
+        <svg viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.6"/><path id="hands" d="M10 4v6h4" stroke-linecap="round"/>
+        </svg>
+        New York <span>·</span> <time></time>
+      </div>
+    </div>
+    <div id="horizon" aria-hidden="true"></div>
+  </main>
+  <script>
+    const zone = 'America/New_York'
+    const toggle = document.querySelector('button')
+    const root = document.documentElement.dataset
+    toggle.hidden = false
+    toggle.setAttribute('aria-pressed', String(root.theme === 'light'))
+    toggle.addEventListener('click', () => {
+      root.theme = root.theme === 'light' ? 'dark' : 'light'
+      toggle.setAttribute('aria-pressed', String(root.theme === 'light'))
+      try { localStorage.setItem('mattomatic.theme',root.theme) } catch {}
+    })
+
+    // The same contour drawing and New York clock as Mattomatic Home.
+    function landscape(){
+     let lines=''
+     const bump=(x,w)=>Math.exp(-x*x/(w*w))
+     for(let i=0;i<32;i++){
+      const t=i/31
+      const pts=[]
+      for(let x=0;x<=400;x+=2){
+       const y=105+30*t-(52-16*t)*bump(x-308+79*t,51+15*t)
+        -(28+6*t)*bump(x-128-32*t,50)
+        -10*bump(x-65+27*t,35)-10*bump(x-371,37)
+        +4*Math.sin(x/29-3*t)+4*Math.cos(x/18+4*t)
+       pts.push(x+','+y.toFixed(1))
+      }
+      lines+=`<path d="M${pts.join(' ')} L400 160H0Z" stroke-opacity="${(.29+.5*t).toFixed(2)}" fill="var(--bg)" stroke="currentColor" stroke-width=".76"/>`
+     }
+     return `<svg viewBox="0 0 400 150" class="land" aria-hidden="true"><defs>
+     <linearGradient id="sun" x2="0" y2="1"><stop stop-color="var(--sun)"/><stop offset="1" stop-color="var(--orange)"/></linearGradient>
+     <linearGradient id="dissolve"><stop stop-color="black"/><stop offset=".23" stop-color="white"/><stop offset=".81" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+     <mask id="fade"><rect width="400" height="150" fill="url(#dissolve)"/></mask></defs>
+     <circle cx="216" cy="66" r="46" fill="url(#sun)"/><g mask="url(#fade)">${lines}</g></svg>`
+    }
+    function tick(){
+     const el=document.querySelector('time');if(!el)return
+     const dt=new Date()
+     el.textContent=dt.toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'}).toLowerCase()
+     const [h,m]=dt.toLocaleTimeString('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit'}).split(':').map(Number)
+     const hand=(frac,len)=>[10+Math.sin(frac*Math.PI*2)*len,10-Math.cos(frac*Math.PI*2)*len].join(' ')
+     document.querySelector('#hands').setAttribute('d','M'+hand((h+m/60)/12,4)+'L10 10 '+hand(m/60,6.5))
+    }
+
+    document.getElementById('horizon').innerHTML = landscape()
+    tick()
+    document.querySelector('.place').hidden = false
+    setInterval(tick,10000)
+  </script>
+</body>
+</html>
