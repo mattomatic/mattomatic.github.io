@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>mattomatic.io</title>
+  <script>
+    const oldPage = location.hash.slice(1).toLowerCase()
+    if (/^(?:overview|reports|projects|next|infrastructure|saved|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/.test(oldPage)) {
+      const path = oldPage === 'overview' ? '' : oldPage === 'saved' ? 'reports/saved' : oldPage.length === 36 ? 'reports/' + oldPage : oldPage
+      location.replace('https://home.mattomatic.io/' + path)
+    }
+  </script>
   <style>
     * { box-sizing:border-box }
     :root {
